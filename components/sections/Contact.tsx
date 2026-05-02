@@ -33,8 +33,8 @@ const contactCards = [
   {
     icon: Mail,
     label: 'Work Email',
-    value: 'support@apifreaks.com',
-    href: 'mailto:support@apifreaks.com',
+    value: 'sikandar@apifreaks.com',
+    href: 'mailto:sikandar@apifreaks.com',
   },
 ]
 
@@ -52,14 +52,14 @@ export function Contact() {
 
   const onSubmit = async (data: ContactFormData) => {
     setSubmitStatus('loading')
-    
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       })
-      
+
       if (response.ok) {
         setSubmitStatus('success')
         reset()

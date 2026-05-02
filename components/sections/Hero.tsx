@@ -58,7 +58,7 @@ export function Hero() {
       aria-label="Hero section"
     >
       <ParticleCanvas />
-      
+
       {/* Radial gradient */}
       <div className="pointer-events-none absolute right-0 top-1/2 h-[600px] w-[600px] -translate-y-1/2 rounded-full bg-amber-500/10 blur-[120px]" />
 
@@ -148,7 +148,7 @@ export function Hero() {
               size="lg"
               className="border-border-hover bg-transparent text-text-white hover:bg-bg-elevated hover:text-amber-500"
             >
-              <a href="/sikandar-cv.pdf" download>
+              <a href="/CV_SIKANDAR.pdf" download>
                 <Download className="mr-2 h-4 w-4" />
                 Download CV
               </a>
