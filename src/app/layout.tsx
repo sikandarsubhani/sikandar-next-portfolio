@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Anton, Geist_Mono, Instrument_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import SiteHeader from "@/components/SiteHeader";
@@ -93,6 +95,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(PERSON_JSON_LD).replace(/</g, "\\u003c"),
           }}
         />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

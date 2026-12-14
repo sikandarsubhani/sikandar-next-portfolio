@@ -25,7 +25,13 @@ export const PRIVACY: LegalDoc = {
     {
       title: "What this site does not do",
       paragraphs: [
-        "The site has no accounts, no analytics, no advertising and no tracking scripts. It does not set cookies or store anything in your browser. Fonts are served from the site itself.",
+        "The site has no accounts and no advertising. It does not set cookies, store anything in your browser or follow you across other sites. Fonts are served from the site itself.",
+      ],
+    },
+    {
+      title: "Analytics and performance",
+      paragraphs: [
+        "I use Vercel Web Analytics and Vercel Speed Insights to see which pages are read and how fast they load. They record details such as the page visited, the referring site, country, device and browser type and loading times. They do not use cookies, and I see the results as statistics, not as a profile of you.",
       ],
     },
     {
@@ -38,7 +44,7 @@ export const PRIVACY: LegalDoc = {
     {
       title: "Server logs",
       paragraphs: [
-        "The company that hosts this site may record technical details of each request, such as your IP address, browser type, the page you asked for and the time. This is used to deliver the site and keep it secure. I do not use it to identify you.",
+        "Vercel, the company that hosts this site, may record technical details of each request, such as your IP address, browser type, the page you asked for and the time. This is used to deliver the site and keep it secure. I do not use it to identify you.",
       ],
     },
     {

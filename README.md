@@ -13,10 +13,14 @@ npm run build
 
 ## Before it goes live
 
-- Production builds use `https://sikandarsubhani.vercel.app`. Set `NEXT_PUBLIC_SITE_URL` (no trailing slash) only if the domain changes. It is read at build time.
+- On Vercel the site URL follows the production domain. Set `NEXT_PUBLIC_SITE_URL` (no trailing slash) to override it. It is read at build time.
 - Set `NEXT_PUBLIC_CALCOM_LINK` to the Cal.com handle (`name/30min`). Without it "Book a call" goes to the contact form.
 - The contact form opens the visitor's email app (`mailto:`). Swap `ContactForm.tsx` for a server action when a mail service exists.
 - When copy changes, bump `UPDATED` in `src/data/site.ts` so the sitemap says so.
+
+## Analytics
+
+Vercel Web Analytics and Speed Insights are mounted in `src/app/layout.tsx`. Enable both in the Vercel project.
 
 ## Generated files
 

@@ -6,8 +6,8 @@ export const SITE = {
     "Software engineer who owns whole systems. Frontend Lead at APIFreaks, where I decide how a 100+ API product is built, secured and released, and built two of its products from nothing.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.NODE_ENV === "production"
-      ? "https://sikandarsubhani.vercel.app"
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
   email: "sikandarsubhani37@gmail.com",
   linkedin: "https://www.linkedin.com/in/msikandarsubhani37",
