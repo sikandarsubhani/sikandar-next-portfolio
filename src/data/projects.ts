@@ -64,7 +64,7 @@ export const PROJECTS: Array<Project> = [
     title: "APIFreaks",
     brief: "The site, free tools, PDF product and shared library.",
     summary:
-      "APIFreaks is JFreaks’ platform of 110+ APIs. I’m the lead engineer on its three apps: I architected the library they run on, the server layer that protects them and the specs package behind their documentation.",
+      "APIFreaks is JFreaks’ platform of 110+ APIs. I’m the lead engineer on its three apps: I architected the design system behind them, the server layer that protects them and the specs package that documents them.",
     role: "Lead Engineer, JFreaks",
     period: "2025 to now",
     links: [
@@ -73,19 +73,21 @@ export const PROJECTS: Array<Project> = [
     ],
     stack: ["TypeScript", "React", "Next.js", "Tailwind CSS", "OpenAPI", "Redis", "Joi", "SWR", "Paddle", "Ghost", "Turnstile", "Docker", "GitHub Actions", "Postman"],
     built: [
-      "Architected the platform library that all three apps run on.",
+      "Architected the design system behind three micro-frontends.",
       "Engineered 150+ server actions that protect accounts, billing and admin.",
       "Built and automated the npm package that holds 111 OpenAPI specs.",
       "Turned two PDF tools into five, plus a document designer.",
       "Built playground and reference pages across the API catalogue, now 111 of each.",
+      "Made the platform readable by AI agents: Markdown, JSON and YAML references, an Agent Skills hub and MCP docs.",
       `Led the free tools from 9 to ${TOOL_COUNT} on a shared foundation.`,
     ],
     result:
-      "Three apps on one platform library, 150+ checked server actions, 111 published API specs and a free tools catalogue that grew from 9 to 67.",
+      "Three micro-frontends on one design system, 150+ checked server actions, 111 published API specs and a free tools catalogue that grew from 9 to 67.",
     story: [
-      { title: "The platform library", text: "The main site, the free tools and the PDF product needed one foundation. In August 2025 I designed a private component library for all three: navigation, the API and tool catalogues, dark mode, bot protection, and a site search with a suggestion algorithm I wrote. I set up its versioning, so each app upgrades when it is ready. All three run on it in production. It has had more than 100 stable releases, and I shipped about nine in ten of its versions." },
-      { title: "The server layer for accounts and billing", text: "Account, billing, organisation and admin work ran through REST routes. I set out to give every call the same checks. I wrote more than 150 server actions that share one path: check the session and the role, validate the input, return a typed result. The rules for who may call what now sit in one list that a reviewer can read in one place." },
+      { title: "A design system for three micro-frontends", text: "The main site, the free tools and the PDF product are micro-frontends: separate Next.js apps, repos and pipelines on one domain. They needed one foundation. In August 2025 I created it as a private package: design system, navigation, API and tool catalogues, bot protection, and a site search with a suggestion algorithm I wrote. Semantic versioning and a beta channel let each app upgrade when it is ready. All three run on it in production. It has had more than 100 stable releases, and I shipped about nine in ten of its versions." },
+      { title: "The server layer for accounts and billing", text: "Account, billing, organisation and admin work ran through REST routes. I set out to give every call the same checks. I wrote more than 150 server actions that share one path: session check, role-based access control, schema validation, typed result. The rules for who may call what now sit in one list that a reviewer can read in one place." },
       { title: "One spec for every API", text: "Reference pages, downloads and Postman collections all describe the same APIs, so one missed edit makes them disagree. I had to give them a single source. I put the OpenAPI specs in one versioned package, automated its releases and checked the specs against live responses. It now holds 111 specs, and it has been downloaded more than 11,000 times on npm since July 2026." },
+      { title: "Built for AI agents too", text: "Developers increasingly reach an API through an AI assistant, and a web page is a poor source for one. I set out to serve both from the same specs. I engineered Markdown, JSON and YAML references beside the pages people read, a “Copy for LLMs” button, machine-readable pricing, an agents page and an Agent Skills hub, and I redesigned the MCP server documentation. An assistant can now find an API, learn how to call it and check its price without scraping a page.", folded: true },
       { title: "The PDF product", text: "I took over the PDF product in September 2025, when it could merge and split files. The job was to turn it into a full set of tools. I added compress, rotate and PDF to image, for guests and members, and wrote a template builder from its first commit, with tables, QR codes, barcodes and live preview. People can now edit a file or design their own document in the same place, and restore an older version of a template.", folded: true },
       { title: `From nine free tools to ${TOOL_COUNT}`, text: `There were nine tool pages in the code when I joined. The catalogue had to grow without every new tool being a copy of an old one. I led that work and moved the tools onto shared parts and server actions. There are ${TOOL_COUNT} today, covering DNS, email, IP addresses, formatters and validators.`, folded: true },
       { title: "Making pages lighter", text: "Some pages were heavy and some tools were slow to answer. I needed to know where to start, so I measured Core Web Vitals on 440 pages, on mobile and desktop, and worked down the list. The Reverse WHOIS documentation page went from 2.5 MB to 1.2 MB, the pricing page lost about 660 KB, and a DKIM check went from about 5 seconds to about 1.3.", folded: true },

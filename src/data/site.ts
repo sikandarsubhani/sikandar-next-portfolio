@@ -56,17 +56,18 @@ export const STACK: Array<StackGroup> = [
   { group: "Languages and frameworks", items: ["TypeScript", "React", "Next.js", "Node.js", "Python"] },
   {
     group: "Architecture",
-    items: ["Shared libraries", "Server actions", "API design", "Caching", "Rate limiting", "Versioned packages"],
+    items: ["Micro-frontends", "Design systems", "Server actions", "API design", "Caching", "Rate limiting", "Versioned packages"],
   },
   {
     group: "Security",
     items: ["Auth and roles", "Token and session handling", "Bot protection", "Input validation"],
   },
+  { group: "AI readiness", items: ["llms.txt", "MCP documentation", "Agent Skills", "Markdown and JSON endpoints"] },
   { group: "Data", items: ["PostgreSQL", "MySQL", "SQLite", "Supabase", "Schema design"] },
   { group: "Delivery", items: ["Cloudflare", "NGINX", "Vercel", "CI/CD", "Private registries"] },
   {
     group: "Speed, search and design",
-    items: ["Core Web Vitals", "Technical SEO", "GA4", "Matomo", "Figma", "Design systems"],
+    items: ["Core Web Vitals", "Technical SEO", "GA4", "Matomo", "Figma"],
   },
 ];
 
@@ -74,7 +75,7 @@ export const STACK: Array<StackGroup> = [
 export const SERVICES: Array<{ title: string; text: string; proof: { label: string; href: string } }> = [
   {
     title: "Several apps that must feel like one",
-    text: "I design the shared library, move each app onto it and run its releases.",
+    text: "I design the micro-frontend architecture: a shared design system, versioned releases and apps that deploy on their own.",
     proof: { label: "See it at APIFreaks", href: "/work/apifreaks" },
   },
   {
@@ -83,8 +84,8 @@ export const SERVICES: Array<{ title: string; text: string; proof: { label: stri
     proof: { label: "See it at Webotist", href: "/work/webotist" },
   },
   {
-    title: "API docs from one spec",
-    text: "I engineer the package that keeps reference, downloads and Postman collections in step.",
+    title: "Docs for people and AI agents",
+    text: "I engineer one spec into reference pages, Markdown and JSON that developers and assistants can both use.",
     proof: { label: "See the converter I maintain", href: "/work/widdershins-reborn" },
   },
 ];

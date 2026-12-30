@@ -51,7 +51,7 @@ const PERSON_JSON_LD = {
   sameAs: ACTIVE_SOCIALS.map((item) => item.href),
   address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
   worksFor: { "@type": "Organization", name: "JFreaks Software Solutions" },
-  knowsAbout: ["System architecture", "API design", "Security", "Performance", "Technical leadership"],
+  knowsAbout: ["Micro-frontend architecture", "Design systems", "AI agent readiness", "API design", "Security", "Performance", "Technical leadership"],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

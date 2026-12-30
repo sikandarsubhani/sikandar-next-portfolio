@@ -77,6 +77,26 @@ function Story() {
         <Sketch name="spec" width={562} height={392} alt="Drawing of one spec feeding reference pages, downloads and Postman collections." />
       </section>
 
+      <section aria-labelledby="agents-title" data-ground="deep" className="bg-deep text-on-deep">
+        <div className="wrap section grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <Heading id="agents">{STORY.agents.title}</Heading>
+            <div className="mt-4">
+              <Telling chapter={STORY.agents} />
+            </div>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+              <a href="/llms.txt" className="link py-1 font-medium">
+                Read this site as an agent does
+              </a>
+              <a href="https://apifreaks.com/agents" target="_blank" rel="noopener noreferrer" className="link py-1 font-medium">
+                APIFreaks for agents
+              </a>
+            </p>
+          </div>
+          <Sketch name="readers" width={600} height={440} alt="Doodle of Sikandar and a robot holding up the same API reference. One half is a page with a Try it button, the other half is Markdown." />
+        </div>
+      </section>
+
       <section aria-labelledby="pdf-title" className="bg-ground-2">
         <div className="wrap section grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="lg:order-2">

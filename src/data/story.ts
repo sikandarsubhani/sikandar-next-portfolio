@@ -7,8 +7,8 @@ export type Chapter = { title: string; text: Array<string>; result?: string };
 export const HERO = {
   title: "I’m the lead engineer behind a platform of 110+ APIs.",
   text: [
-    "I’m Sikandar. At JFreaks I architected the library that three production apps run on, engineered the 150+ server actions that protect accounts and billing, and turned 111 API specs into a package with more than 11,000 downloads.",
-    "On my own, I designed and shipped a UK studio’s entire platform: website, admin and client portal.",
+    "I’m Sikandar. At JFreaks I architected the design system behind three micro-frontends, engineered the 150+ server actions that protect accounts and billing, and turned 111 API specs into a package with more than 11,000 downloads.",
+    "I build for people and for AI agents alike. On my own, I designed and shipped a UK studio’s entire platform: website, admin and client portal.",
   ],
 } as const;
 
@@ -36,18 +36,18 @@ export const STORY = {
     ],
   },
   systems: {
-    title: "I architected the library that three production apps run on.",
+    title: "I architected the design system behind three micro-frontends.",
     text: [
-      "APIFreaks is a main site, a free tools app and a PDF app, and customers need them to feel like one product. I took on the architecture that makes that possible.",
-      "I designed the platform library and have led its releases since August 2025: navigation, the API and tool catalogues, bot protection, dark mode, and a site search that runs on a suggestion algorithm I wrote.",
+      "APIFreaks runs as micro-frontends: three Next.js apps, each with its own repo, pipeline and release, served from one domain. I took ownership of the layer that keeps them one product.",
+      "I built it as a private package with typed entry points, semantic versioning and a beta channel. It carries the design system, navigation, API and tool catalogues, bot protection, and a site search that runs on a suggestion algorithm I wrote.",
     ],
-    result: "All three apps run on it in production. It has had more than 100 stable releases, and I shipped about nine in ten of its versions.",
+    result: "All three micro-frontends run on it in production and upgrade independently. It has had more than 100 stable releases, and I shipped about nine in ten of its versions.",
   },
   security: {
     title: "I engineered the security layer for accounts and billing.",
     text: [
       "Every account, billing, organisation and admin call touches customer data or money. I took responsibility for protecting all of them.",
-      "I replaced REST calls with 150+ typed server actions that refuse to run until the session, the role and the input check out. Then I rolled out Cloudflare Turnstile across all three apps.",
+      "I replaced REST calls with 150+ typed server actions behind role-based access control and schema validation. Nothing runs until the session, the role and the input check out. Then I rolled out Cloudflare Turnstile across all three apps.",
     ],
     result: "Every access rule now sits in one list, so a security review starts in one place.",
   },
@@ -59,6 +59,14 @@ export const STORY = {
     ],
     result:
       "Both are on npm. Since July 2026 the specs package has had more than 11,000 downloads, and widdershins-reborn more than 1,600.",
+  },
+  agents: {
+    title: "I build for people, and for the AI agents that work for them.",
+    text: [
+      "Developers increasingly meet an API through an AI assistant, and an assistant needs a cleaner source than HTML. I took on making APIFreaks work for both.",
+      "I engineered Markdown, JSON and YAML versions of the API references, served beside the pages people read, with a “Copy for LLMs” button. I built machine-readable pricing, an agents page and an Agent Skills hub, and redesigned the MCP server documentation.",
+    ],
+    result: "An assistant can now look up an API, read how to call it and check its price without scraping a page. This portfolio works the same way.",
   },
   pdf: {
     title: "I turned two PDF tools into a full PDF product.",
@@ -97,9 +105,9 @@ export const PRODUCTS = [
       { name: "API pages", text: "111 playgrounds and 111 reference pages." },
       { name: "Free tools", text: `${TOOL_COUNT} of them, for DNS, email, IP addresses, formatting and validation.` },
       { name: "PDF product", text: "Five tools and a document designer with its own expression language." },
-      { name: "Platform library", text: "The base of all three apps, with 100+ stable releases." },
+      { name: "Design system", text: "One versioned package behind three micro-frontends, with 100+ stable releases." },
       { name: "API specs", text: "111 OpenAPI specs on npm, with 11,000+ downloads." },
-      { name: "For AI agents", text: "MCP documentation, Agent Skills and Markdown references." },
+      { name: "For AI agents", text: "References in Markdown, JSON and YAML, an Agent Skills hub and MCP documentation." },
     ],
   },
   {
