@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   poweredByHeader: false,
+  async redirects() {
+    // Folded into the APIFreaks case study.
+    return [{ source: "/work/apifreaks-engineering", destination: "/work/apifreaks", permanent: true }];
+  },
   async headers() {
     return [
       {

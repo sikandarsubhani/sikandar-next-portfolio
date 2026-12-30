@@ -1,9 +1,10 @@
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Icon from "@/components/Icon";
-import Reveal from "@/components/Reveal";
-import { PROJECTS, getNeighbours, getProject } from "@/data/projects";
+import ProjectLinks from "@/components/ProjectLinks";
+import ProjectVisual from "@/components/ProjectVisual";
+import { PROJECTS, getNeighbours, getProject, type Project } from "@/data/projects";
 import { SITE } from "@/data/site";
 
 type WorkPageProps = { params: Promise<{ slug: string }> };
@@ -43,135 +44,107 @@ export default async function WorkPage({ params }: WorkPageProps) {
   if (!project) notFound();
   const { prev, next } = getNeighbours(project.slug);
 
-  const meta: Array<{ label: string; value: string }> = [];
-  if (project.role) meta.push({ label: "Role", value: project.role });
-  if (project.period) meta.push({ label: "Period", value: project.period });
-
   return (
-    <article>
-      <header className="px-page pt-32 pb-16 md:pt-44 md:pb-24">
-        <Link
-          href="/#case-studies"
-          className="inline-flex items-center gap-2 font-mono text-sm tracking-[0.18em] text-ink/60 uppercase hover:text-ink"
-        >
-          <Icon name="arrow-left" className="text-base" />
-          All case studies
-        </Link>
-        <h1 className="mt-8 max-w-[12em] font-display text-[clamp(3rem,10.4vw,9.4rem)] leading-[0.9] uppercase">
-          {project.title}
-        </h1>
-        <p className="mt-8 max-w-[38ch] text-xl leading-[1.45] md:text-2xl">{project.summary}</p>
-      </header>
+    <article className="wrap pt-10 pb-20 md:pt-16 md:pb-28">
+      <Link
+        href="/#case-studies"
+        className="link inline-flex items-center gap-1 py-1 text-small font-medium"
+      >
+        <ChevronLeft aria-hidden className="size-4" />
+        All work
+      </Link>
+      <h1 className="mt-5 max-w-[18em] text-page tracking-[-0.02em]">{project.title}</h1>
+      <p className="mt-4 max-w-[56ch] text-lead text-text-2">{project.summary}</p>
+      <p className="mt-4 max-w-[62ch]">
+        <strong className="font-semibold">The result:</strong> {project.result}
+      </p>
+      {project.links ? (
+        <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <ProjectLinks links={project.links} />
+        </p>
+      ) : null}
+      {project.visual ? (
+        <div className="mt-10">
+          <ProjectVisual visual={project.visual} wide priority />
+        </div>
+      ) : null}
 
-      <div className="grid gap-12 border-t border-ink/25 px-page py-14 md:grid-cols-[1fr_2fr] md:gap-20 md:py-20">
-        <dl className="flex flex-col gap-8">
-          {meta.map((m) => (
-            <div key={m.label}>
-              <dt className="font-mono text-xs tracking-[0.2em] text-ink/55 uppercase">
-                {m.label}
-              </dt>
-              <dd className="mt-1.5 text-xl font-medium">{m.value}</dd>
-            </div>
-          ))}
+      <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <dl className="grid content-start gap-5 text-small sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
           <div>
-            <dt className="font-mono text-xs tracking-[0.2em] text-ink/55 uppercase">Stack</dt>
-            <dd className="mt-3">
-              <ul className="flex flex-wrap gap-2">
-                {project.stack.map((s) => (
-                  <li
-                    key={s}
-                    className="rounded-full border border-ink/50 px-3.5 py-1.5 font-mono text-[13px]"
-                  >
-                    {s}
-                  </li>
-                ))}
-              </ul>
+            <dt className="text-text-2">Role</dt>
+            <dd className="text-body font-medium">
+              {project.role}, {project.period}
             </dd>
+          </div>
+          <div>
+            <dt className="text-text-2">Built with</dt>
+            <dd className="max-w-[36ch] text-body">{project.stack.join(", ")}</dd>
           </div>
         </dl>
 
-        <div className="flex flex-col gap-14">
-          <Reveal>
-            <h2 className="font-mono text-sm tracking-[0.18em] text-ink/60 uppercase">Overview</h2>
-            <p className="mt-5 max-w-[34ch] text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.3] font-medium">
-              {project.overview}
-            </p>
-          </Reveal>
-          <section aria-label="The story" className="flex flex-col gap-12">
-            {project.story.map((chapter, i) => (
-              <Reveal key={chapter.title} className="grid gap-3 md:grid-cols-[120px_1fr] md:gap-8">
-                <span className="font-display text-[3.5rem] leading-[0.9] text-signal md:text-[4.5rem]">
-                  0{i + 1}
-                </span>
-                <div>
-                  <h2 className="font-mono text-sm tracking-[0.18em] text-ink/60 uppercase">
-                    {chapter.title}
-                  </h2>
-                  <p className="mt-4 max-w-[48ch] text-[1.1875rem] leading-[1.55]">
-                    {chapter.text}
-                  </p>
-                </div>
-              </Reveal>
+        <div className="min-w-0 lg:col-span-8">
+          <h2 className="text-title">What I did</h2>
+          <ul className="mt-4 flex max-w-[60ch] list-disc flex-col gap-2 pl-5 marker:text-line-control">
+            {project.built.map((item) => (
+              <li key={item}>{item}</li>
             ))}
-          </section>
-          {project.userStories ? (
-            <Reveal>
-              <h2 className="font-mono text-sm tracking-[0.18em] text-ink/60 uppercase">
-                User stories
-              </h2>
-              <ul className="mt-5 border-b border-ink/25">
-                {project.userStories.map((story) => (
-                  <li
-                    key={story}
-                    className="border-t border-ink/25 py-4 text-[1.0625rem] leading-[1.5] md:text-lg"
-                  >
-                    {story}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ) : null}
-          <Reveal>
-            <h2 className="font-mono text-sm tracking-[0.18em] text-ink/60 uppercase">
-              What I did
-            </h2>
-            <ul className="mt-5 border-b border-ink/25">
-              {project.built.map((item, i) => (
-                <li
-                  key={item}
-                  className="flex gap-6 border-t border-ink/25 py-5 text-xl leading-[1.4]"
-                >
-                  <span className="font-mono text-sm text-ink/55">0{i + 1}</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          </ul>
+
+          <h2 className="mt-12 text-title">How I built it</h2>
+          {project.flow ? <Flow {...project.flow} /> : null}
+          {project.story.map((chapter) =>
+            chapter.folded ? null : (
+              <div key={chapter.title} className="mt-5">
+                <h3 className="text-lead">{chapter.title}</h3>
+                <p className="mt-1 max-w-[62ch]">{chapter.text}</p>
+              </div>
+            ),
+          )}
+          <div className="mt-6">
+            {project.story.map((chapter) =>
+              chapter.folded ? (
+                <details key={chapter.title} className="border-b border-line">
+                  <summary className="flex items-center justify-between gap-6 py-4 font-medium hover:text-action">
+                    {chapter.title}
+                    <Plus aria-hidden className="mark size-5 shrink-0" />
+                  </summary>
+                  <p className="max-w-[62ch] pb-6">{chapter.text}</p>
+                </details>
+              ) : null,
+            )}
+          </div>
         </div>
       </div>
 
-      <nav
-        aria-label="More case studies"
-        className="grid border-t border-ink/25 md:grid-cols-2"
-      >
-        {[
-          { label: "Previous", project: prev },
-          { label: "Next", project: next },
-        ].map(({ label, project: p }) => (
-          <Link
-            key={label}
-            href={`/work/${p.slug}`}
-            className="group flex flex-col gap-3 border-b border-ink/25 px-page py-10 transition-colors duration-150 hover:bg-signal  md:py-14 md:odd:border-r"
-          >
-            <span className="font-mono text-xs tracking-[0.2em] text-ink/60 uppercase">
-              {label}
-            </span>
-            <span className="font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[1] uppercase">
-              {p.title}
-            </span>
-          </Link>
-        ))}
+      <nav aria-label="More work" className="mt-16 flex flex-wrap justify-between gap-x-10 gap-y-4">
+        <Link href={`/work/${prev.slug}`} aria-label={`Previous: ${prev.title}`} className="link inline-flex items-center gap-1 py-2 font-medium">
+          <ChevronLeft aria-hidden className="size-4 shrink-0" />
+          {prev.title}
+        </Link>
+        <Link href={`/work/${next.slug}`} aria-label={`Next: ${next.title}`} className="link inline-flex items-center gap-1 py-2 font-medium">
+          {next.title}
+          <ChevronRight aria-hidden className="size-4 shrink-0" />
+        </Link>
       </nav>
     </article>
+  );
+}
+
+type FlowProps = NonNullable<Project["flow"]>;
+
+function Flow({ steps, shared }: FlowProps) {
+  return (
+    <div className="mt-5 rounded-md bg-ground-2 p-5">
+      <ol className="grid gap-2 sm:grid-cols-4">
+        {steps.map((step, i) => (
+          <li key={step} className="flex items-baseline gap-3 rounded-sm bg-ground px-4 py-3 font-semibold">
+            <span className="text-small font-normal text-text-2">{i + 1}</span>
+            {step}
+          </li>
+        ))}
+      </ol>
+      <p className="mt-2 rounded-sm bg-gold px-4 py-3 font-semibold sm:text-center">{shared}</p>
+    </div>
   );
 }

@@ -9,8 +9,11 @@
     "lint": "oxlint src"
   },
   "dependencies": {
+    "@calcom/embed-react": "^1.5.3",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.97.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

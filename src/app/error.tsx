@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { SITE } from "@/data/site";
 
 type ErrorPageProps = {
   error: Error & { digest?: string };
@@ -14,45 +15,26 @@ export default function ErrorPage({ error, retry }: ErrorPageProps) {
   }, [error]);
 
   return (
-    <section data-bare className="flex min-h-svh flex-col justify-between bg-paper px-page pt-28 pb-10 md:pt-32 md:pb-12">
-      <div>
-        <p className="font-mono text-sm tracking-[0.18em] text-signal uppercase">
-          (Error) Something went wrong
-        </p>
-        <h1
-          className="enter mt-6 max-w-[9em] font-display text-[clamp(3rem,12.2vw,10.9rem)] leading-[0.88] uppercase"
-          style={{ "--d": "0.05s" } as React.CSSProperties}
+    <section className="wrap flex min-h-[70svh] flex-col justify-center py-20">
+      <h1 className="text-page tracking-[-0.02em]">This page failed to load</h1>
+      <p className="mt-4 max-w-[48ch] text-lead text-text-2">
+        Try again. If it still fails, email{" "}
+        <a href={`mailto:${SITE.email}`} className="link [overflow-wrap:anywhere]">
+          {SITE.email}
+        </a>
+        {error.digest ? ` with this error ID: ${error.digest}.` : "."}
+      </p>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={() => retry()}
+          className="button button-main"
         >
-          Something broke on my end.
-        </h1>
-      </div>
-      <div className="mt-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col gap-8">
-          <p className="max-w-[40ch] text-xl leading-[1.4] md:text-[22px]">
-            The page hit an unexpected error. It is not you. Try again, and if it keeps
-            happening, tell me and I will fix it.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <button
-              type="button"
-              onClick={() => retry()}
-              className="cursor-pointer rounded-full bg-signal px-9 py-5 text-lg font-semibold text-ink transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
-            >
-              Try again
-            </button>
-            <Link
-              href="/"
-              className="rounded-full border-[1.5px] border-ink px-9 py-5 text-lg font-semibold transition-colors duration-150 hover:bg-ink hover:text-paper"
-            >
-              Back to home
-            </Link>
-          </div>
-        </div>
-        {error.digest ? (
-          <p className="font-mono text-[13px] tracking-[0.18em] text-ink/55 uppercase">
-            Error ID {error.digest}
-          </p>
-        ) : null}
+          Try again
+        </button>
+        <Link href="/" className="button button-quiet">
+          Back to home
+        </Link>
       </div>
     </section>
   );

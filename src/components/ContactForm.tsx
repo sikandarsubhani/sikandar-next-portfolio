@@ -1,96 +1,122 @@
 "use client";
 
+import { Mail } from "lucide-react";
 import { useState } from "react";
 import { SITE } from "@/data/site";
 
-type FieldName = "name" | "email" | "project" | "budget" | "message";
-type FormValues = Record<FieldName, string>;
+const TOPICS = ["A job", "A freelance project", "Something else"] as const;
+
+const EMPTY = { name: "", email: "", topic: TOPICS[0] as string, message: "" };
+
+type FormValues = typeof EMPTY;
+type FieldName = keyof FormValues;
 type FormErrors = Partial<Record<FieldName, string>>;
 
-const INITIAL: FormValues = { name: "", email: "", project: "", budget: "", message: "" };
-
-const FIELDS: Array<{ name: FieldName; label: string; type?: string; multiline?: boolean }> = [
-  { name: "name", label: "Name" },
-  { name: "email", label: "Email", type: "email" },
-  { name: "project", label: "What are you building?" },
-  { name: "budget", label: "Budget or timeline (optional)" },
-  { name: "message", label: "Message", multiline: true },
-];
+const ORDER: Array<FieldName> = ["name", "email", "topic", "message"];
 
 function ContactForm() {
-  const [values, setValues] = useState<FormValues>(INITIAL);
+  const [values, setValues] = useState<FormValues>(EMPTY);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [sent, setSent] = useState<boolean>(false);
-
-  function onChange(name: FieldName, value: string) {
-    setValues((v) => ({ ...v, [name]: value }));
-    if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined }));
-  }
+  const [sent, setSent] = useState(false);
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const next = validate(values);
-    setErrors(next);
-    if (Object.keys(next).length > 0) return;
+    const found = validate(values);
+    setErrors(found);
+    const first = ORDER.find((name) => found[name]);
+    if (first) {
+      setSent(false);
+      document.getElementById(`contact-${first}`)?.focus();
+      return;
+    }
     window.location.href = buildMailto(values);
     setSent(true);
+  }
+
+  /** Everything a control needs to be labelled, described and styled the same way. */
+  function control(name: FieldName) {
+    const error = errors[name];
+    return {
+      id: `contact-${name}`,
+      name,
+      value: values[name],
+      onChange: (
+        event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+      ) => {
+        setValues((current) => ({ ...current, [name]: event.target.value }));
+        setErrors((current) => ({ ...current, [name]: undefined }));
+      },
+      "aria-invalid": error ? true : undefined,
+      "aria-describedby": error ? `contact-${name}-error` : undefined,
+      className: `w-full border-b-2 bg-ground-2 px-3 py-2.5 text-body ${
+        error ? "border-error" : "border-line-control"
+      }`,
+    };
   }
 
   return (
     <form
       onSubmit={onSubmit}
+      // Without JavaScript the browser hands the message to the email app itself.
+      method="post"
+      action={`mailto:${SITE.email}`}
+      encType="text/plain"
       noValidate
-      className="flex flex-col gap-6 rounded-3xl bg-char p-6 md:p-10"
+      aria-label="Contact"
+      className="grid min-w-0 gap-5 sm:grid-cols-2"
     >
-      {FIELDS.map((field) => {
-        const id = `contact-${field.name}`;
-        const error = errors[field.name];
-        const shared = {
-          id,
-          name: field.name,
-          value: values[field.name],
-          onChange: (
-            e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-          ) => onChange(field.name, e.target.value),
-          "aria-invalid": error ? true : undefined,
-          "aria-describedby": error ? `${id}-error` : undefined,
-          className:
-            "w-full border-0 border-b bg-transparent pt-1 pb-3 text-xl font-medium text-paper outline-none focus-visible:outline-none transition-colors duration-150 focus:border-signal focus:border-b-[3px] " +
-            (error ? "border-signal" : "border-paper/35"),
-        };
-        return (
-          <div key={field.name} className="flex flex-col gap-2">
-            <label htmlFor={id} className="font-mono text-[13px] text-paper/65">
-              {field.label}
-            </label>
-            {field.multiline ? (
-              <textarea {...shared} rows={3} className={`${shared.className} resize-none`} />
-            ) : (
-              <input {...shared} type={field.type ?? "text"} autoComplete={autoFor(field.name)} />
-            )}
-            {error ? (
-              <p id={`${id}-error`} className="font-mono text-[13px] text-signal">
-                {error}
-              </p>
-            ) : null}
-          </div>
-        );
-      })}
+      <Field name="name" label="Your name" error={errors.name}>
+        <input {...control("name")} type="text" autoComplete="name" />
+      </Field>
+      <Field name="email" label="Your email" error={errors.email}>
+        <input {...control("email")} type="email" autoComplete="email" />
+      </Field>
+      <Field name="topic" label="What is it about?" wide>
+        <select {...control("topic")}>
+          {TOPICS.map((topic) => (
+            <option key={topic}>{topic}</option>
+          ))}
+        </select>
+      </Field>
+      <Field name="message" label="Message" error={errors.message} wide>
+        <textarea {...control("message")} rows={5} />
+      </Field>
 
-      <div className="flex flex-col gap-3">
-        <button
-          type="submit"
-          className="w-fit cursor-pointer rounded-full bg-signal px-10 py-5 text-lg font-semibold text-ink transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
-        >
-          Send message
+      <div className="sm:col-span-2">
+        <button type="submit" className="button button-main">
+          <Mail aria-hidden className="size-5" />
+          Write the email
         </button>
-        <p role="status" className="min-h-5 font-mono text-[13px] text-paper/65">
-          {sent
-            ? `Opening your email app. If nothing opens, write to ${SITE.email}.`
-            : ""}
+        <p className="mt-3 text-small text-text-2">Opens your email app with this filled in.</p>
+        <p role="status" className="text-small">
+          {sent ? `If nothing opened, write to ${SITE.email}.` : ""}
         </p>
       </div>
     </form>
+  );
+}
+
+type FieldProps = {
+  name: FieldName;
+  label: string;
+  error?: string;
+  wide?: boolean;
+  children: React.ReactNode;
+};
+
+function Field({ name, label, error, wide = false, children }: FieldProps) {
+  return (
+    <div className={`flex min-w-0 flex-col gap-1.5 ${wide ? "sm:col-span-2" : ""}`}>
+      <label htmlFor={`contact-${name}`} className="text-small font-medium">
+        {label}
+      </label>
+      {children}
+      {error ? (
+        <p id={`contact-${name}-error`} className="text-small text-error">
+          {error}
+        </p>
+      ) : null}
+    </div>
   );
 }
 
@@ -100,29 +126,19 @@ function validate(values: FormValues): FormErrors {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
     errors.email = "Enter an email I can reply to.";
   }
-  if (!values.project.trim()) errors.project = "Say what you are building.";
   if (values.message.trim().length < 10) errors.message = "Add a few words about the work.";
   return errors;
 }
 
-function autoFor(name: FieldName): string | undefined {
-  if (name === "name") return "name";
-  if (name === "email") return "email";
-  return undefined;
-}
-
 function buildMailto(values: FormValues): string {
-  const subject = `Portfolio enquiry from ${values.name.trim()}`;
+  const subject = `${values.topic}: ${values.name.trim()}`;
   const body = [
     `Name: ${values.name.trim()}`,
     `Email: ${values.email.trim()}`,
-    `Building: ${values.project.trim()}`,
-    values.budget.trim() ? `Budget or timeline: ${values.budget.trim()}` : "",
+    `About: ${values.topic}`,
     "",
     values.message.trim(),
-  ]
-    .filter((line, i) => line !== "" || i === 4)
-    .join("\n");
+  ].join("\n");
   return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 

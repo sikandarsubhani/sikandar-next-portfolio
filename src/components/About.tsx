@@ -1,65 +1,67 @@
-import { CARE_TAGS } from "@/data/site";
-import Parallax from "./Parallax";
-import Reveal from "./Reveal";
-import SplitReveal from "./SplitReveal";
-import Stats from "./Stats";
+import Link from "next/link";
+import { PROJECTS } from "@/data/projects";
+import { ABOUT, EDUCATION, STACK } from "@/data/site";
 
+/** The same work as a plain list, for anyone who came for the CV. */
 function About() {
   return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="px-page pt-16 md:pt-[130px]"
-    >
-      <div className="grid gap-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-14">
-        <Reveal>
-          <h2
-            id="about-title"
-            className="font-mono text-sm tracking-[0.18em] text-ink/60 uppercase"
-          >
-            (02) About
-          </h2>
-        </Reveal>
+    <section id="about" aria-labelledby="about-title" className="border-t border-line">
+      <div className="wrap section">
+        <h2 id="about-title" className="text-section">
+          The short version
+        </h2>
+        <p className="mt-3 max-w-[60ch] text-lead text-text-2">{ABOUT}</p>
 
-        <div className="flex flex-col gap-10 md:gap-14">
-          <Reveal delay={0.05}>
-            <p className="max-w-[34ch] text-[clamp(1.5rem,2.8vw,2.75rem)] leading-[1.25] font-medium">
-              I am Sikandar, a software engineer from Lahore. I started in 2019 by automating a
-              chore, and I have been building things that remove work ever since.{" "}
-              <span className="text-ink/45">
-                Today I lead the frontend and architecture at APIFreaks. I built its PDF product
-                from nothing, took its tools from a handful to the full catalogue, and look after
-                the shared library and the API specs behind 100+ APIs. Before that I built a UK
-                studio’s whole business system on my own. I pick the simplest design that holds up
-                as things grow, and I stay to answer for it in production.
-              </span>
-            </p>
-          </Reveal>
+        <h3 id="case-studies" className="mt-10 text-title">
+          Work experience and projects
+        </h3>
+        <ul className="mt-3">
+          {PROJECTS.map((project) => (
+            <li
+              key={project.slug}
+              className="grid gap-x-8 border-b border-line-control/40 py-3.5 lg:grid-cols-[1.1fr_1fr_1.4fr]"
+            >
+              <p className="font-semibold">
+                <Link href={`/work/${project.slug}`} className="link">
+                  {project.title}
+                </Link>
+              </p>
+              <p>
+                {project.role}, {project.period}
+              </p>
+              <p className="text-text-2">{project.brief}</p>
+            </li>
+          ))}
+        </ul>
 
-          <Parallax speed={-0.06}>
-            <SplitReveal
-              as="p"
-              text="Fast to load. Hard to abuse. Easy to hand over."
-              className="font-display text-[clamp(2.6rem,6.4vw,7rem)] leading-[0.92] text-signal uppercase"
-            />
-          </Parallax>
-
-          <Reveal delay={0.1}>
-            <ul className="flex flex-wrap gap-3">
-              {CARE_TAGS.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-ink/40 px-4 py-2 text-[15px] font-medium transition-colors duration-150 hover:bg-ink hover:text-paper"
-                >
-                  {tag}
+        <div className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-10">
+          <div id="stack" className="lg:col-span-2">
+            <h3 className="text-title">Skills</h3>
+            <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-[14rem_1fr]">
+              {STACK.map((group) => (
+                <div key={group.group} className="sm:contents">
+                  <dt className="font-medium">{group.group}</dt>
+                  <dd className="text-text-2">{group.items.join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div id="education">
+            <h3 className="text-title">Education</h3>
+            <ul className="mt-4 flex flex-col gap-4">
+              {EDUCATION.map((item) => (
+                <li key={item.title}>
+                  <p className="font-medium">{item.title}</p>
+                  <p className="text-text-2">
+                    {item.place}
+                    {item.period ? `, ${item.period}` : null}
+                  </p>
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
       </div>
-
-      <Stats />
     </section>
   );
 }

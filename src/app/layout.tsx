@@ -1,17 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Anton, Geist_Mono, Instrument_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import SiteHeader from "@/components/SiteHeader";
 import { ACTIVE_SOCIALS, SITE } from "@/data/site";
-import Preloader from "@/components/Preloader";
-import ScrollProgress from "@/components/ScrollProgress";
+import { instrument } from "@/lib/fonts";
 import "./globals.css";
 
-const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
-const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -24,7 +19,7 @@ export const metadata: Metadata = {
     "software engineer",
     "system architecture",
     "API platform",
-    "frontend lead",
+    "lead engineer",
     "remote developer",
   ],
   alternates: { canonical: "/" },
@@ -41,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#f4f7f3",
   width: "device-width",
   initialScale: 1,
 };
@@ -50,44 +45,30 @@ const PERSON_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE.name,
-  jobTitle: "Full-stack engineer",
+  jobTitle: "Lead Engineer",
   url: SITE.url,
   email: SITE.email,
   sameAs: ACTIVE_SOCIALS.map((item) => item.href),
   address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
-  worksFor: { "@type": "Organization", name: "APIFreaks" },
+  worksFor: { "@type": "Organization", name: "JFreaks Software Solutions" },
   knowsAbout: ["System architecture", "API design", "Security", "Performance", "Technical leadership"],
 };
-
-const RELEASE_IF_STUCK = `setTimeout(function(){var r=document.documentElement;if(!r.hasAttribute("data-booted")){r.setAttribute("data-stuck","");r.removeAttribute("data-loading")}},5000)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-loading=""
-      suppressHydrationWarning
-      className={`${anton.variable} ${instrument.variable} ${geistMono.variable}`}
+      className={instrument.variable}
     >
       <body suppressHydrationWarning>
-        {/* If the app never starts, drop the intro screen and show the page. */}
-        <script dangerouslySetInnerHTML={{ __html: RELEASE_IF_STUCK }} />
-        <noscript>
-          <style>{".reveal{opacity:1!important;transform:none!important}"}</style>
-        </noscript>
         <a
           href="#main"
-          className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-signal px-5 py-3 text-sm font-semibold text-ink focus:translate-y-0"
+          className="fixed top-3 left-3 z-[100] -translate-y-24 button button-main focus:translate-y-0"
         >
           Skip to content
         </a>
-        <Preloader />
-        <noscript>
-          <style>{"#preloader{display:none}html[data-loading] *{animation-play-state:running!important}"}</style>
-        </noscript>
-        <ScrollProgress />
         <SiteHeader />
-        <main id="main">{children}</main>
+        <main id="main" className="flex-1">{children}</main>
         <Footer />
         <script
           type="application/ld+json"

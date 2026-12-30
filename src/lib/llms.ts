@@ -1,6 +1,7 @@
 import { LEGAL_DOCS } from "@/data/legal";
 import { PROJECTS } from "@/data/projects";
-import { ACTIVE_SOCIALS, EDUCATION, FAQ, SERVICES, SITE, STACK } from "@/data/site";
+import { CLOSING, HERO, PRODUCTS, STORY, type Chapter } from "@/data/story";
+import { ACTIVE_SOCIALS, EDUCATION, SERVICES, SERVICES_ALSO, SITE, STACK } from "@/data/site";
 
 /** Plain-text versions of the site for AI agents, built from the same data as the pages. */
 export function buildLlmsTxt(): string {
@@ -25,17 +26,24 @@ export function buildLlmsTxt(): string {
 export function buildLlmsFullTxt(): string {
   return [
     ...intro(),
-    "## What I take on",
+    `## ${HERO.title}`,
+    "",
+    ...HERO.text.flatMap((t) => [t, ""]),
+    ...Object.values(STORY).flatMap(chapter),
+    ...PRODUCTS.flatMap((p) => [`### ${p.name}`, "", p.text, "", ...p.parts.map((x) => `- ${x.name}: ${x.text}`), ""]),
+    "## Services",
     "",
     ...SERVICES.map((s) => `- ${s.title}: ${s.text}`),
     "",
-    "## Depth",
+    SERVICES_ALSO,
+    "",
+    "## What I work with",
     "",
     ...STACK.map((g) => `- ${g.group}: ${g.items.join(", ")}`),
     "",
     "## Education",
     "",
-    ...EDUCATION.map((e) => `- ${e.title}, ${e.place} (${e.period}). ${e.detail}`),
+    ...EDUCATION.map((e) => `- ${e.title}, ${e.place}${e.period ? ` (${e.period})` : ""}`),
     "",
     "## Case studies",
     "",
@@ -46,19 +54,18 @@ export function buildLlmsFullTxt(): string {
       ...(p.role ? [`Role: ${p.role}`] : []),
       ...(p.period ? [`Period: ${p.period}`] : []),
       `Stack: ${p.stack.join(", ")}`,
+      ...(p.links ?? []).map((l) => `${l.label}: ${l.href}`),
       "",
-      p.overview,
+      p.summary,
+      "",
+      p.result,
       "",
       ...p.story.flatMap((c) => [`#### ${c.title}`, "", c.text, ""]),
-      ...(p.userStories ? ["#### User stories", "", ...p.userStories.map((u) => `- ${u}`), ""] : []),
       "#### What I did",
       "",
       ...p.built.map((b) => `- ${b}`),
       "",
     ]),
-    "## Questions",
-    "",
-    ...FAQ.flatMap((f) => [`### ${f.question}`, "", f.answer, ""]),
     "## Contact",
     "",
     ...contact(),
@@ -66,12 +73,18 @@ export function buildLlmsFullTxt(): string {
   ].join("\n");
 }
 
+function chapter({ title, text, result }: Chapter): Array<string> {
+  return [`### ${title}`, "", ...text.flatMap((t) => [t, ""]), ...(result ? [result, ""] : [])];
+}
+
 function intro(): Array<string> {
-  return [`# ${SITE.name}`, "", `> ${SITE.description}`, "", `Based in ${SITE.location}. Open to remote.`, ""];
+  return [`# ${SITE.name}`, "", `> ${SITE.description}`, "", `Based in ${SITE.location}. Works remotely.`, ""];
 }
 
 function contact(): Array<string> {
   return [
+    CLOSING.text,
+    "",
     `- Website: ${SITE.url}`,
     `- Email: ${SITE.email}`,
     ...ACTIVE_SOCIALS.map((s) => `- ${s.label}: ${s.href}`),

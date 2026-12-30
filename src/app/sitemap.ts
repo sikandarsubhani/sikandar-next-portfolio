@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE.url}/work/${p.slug}`,
       lastModified: UPDATED,
       changeFrequency: "yearly" as const,
-      priority: p.featured ? 0.8 : 0.6,
+      priority: 0.7,
     })),
     ...LEGAL_DOCS.map((doc) => ({
       url: `${SITE.url}/${doc.slug}`,

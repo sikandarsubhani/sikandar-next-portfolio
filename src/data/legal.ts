@@ -1,4 +1,4 @@
-import { SITE, UPDATED } from "./site";
+import { CAL_LINK, SITE, UPDATED } from "./site";
 
 export type LegalSection = { title: string; paragraphs: Array<string>; items?: Array<string> };
 
@@ -50,7 +50,7 @@ export const PRIVACY: LegalDoc = {
     {
       title: "Links to other services",
       paragraphs: [
-        "Booking a call takes you to Cal.com. Other links lead to services such as LinkedIn, GitHub and Upwork. Once you leave this site, their own privacy policies apply to what you do there, including anything you enter to book a call.",
+        `${CAL_LINK ? "Booking a call opens Cal.com, which receives what you enter there and may set its own cookies. " : ""}Links lead to services such as LinkedIn, GitHub, npm and Upwork. Once you leave this site, their own privacy policies apply to what you do there.`,
       ],
     },
     {
